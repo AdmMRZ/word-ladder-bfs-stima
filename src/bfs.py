@@ -1,9 +1,7 @@
 from __future__ import annotations
-
 from collections import deque
 from dataclasses import dataclass
 from time import perf_counter
-
 from .dictionary import filter_words_by_length
 from .graph import build_pattern_index, get_neighbors
 
@@ -15,7 +13,6 @@ class SearchResult:
     visited_nodes: int
     execution_time_ms: float
 
-
 def reconstruct_path(parent: dict[str, str | None], target: str) -> list[str]:
     path: list[str] = []
     current: str | None = target
@@ -26,7 +23,6 @@ def reconstruct_path(parent: dict[str, str | None], target: str) -> list[str]:
 
     path.reverse()
     return path
-
 
 def bfs_shortest_word_ladder(
     words: set[str],
